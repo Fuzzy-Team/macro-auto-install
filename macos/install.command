@@ -84,7 +84,8 @@ WORK_DIR=$(mktemp -d "$(dirname "$APP_DIR")/.fuzzy_install.XXXXXX") || fail "Cou
 
 curl -fL --retry 3 --connect-timeout 20 -# -o "$WORK_DIR/macro.zip" "$ZIP_URL" ||
     fail "Could not download Fuzzy Macro $VERSION. Check your internet connection and try again."
-unzip -q "$WORK_DIR/macro.zip" -d "$WORK_DIR/extract" || fail "Could not unzip the Fuzzy Macro download."
+mkdir -p "$WORK_DIR/extract"
+/usr/bin/ditto -x -k "$WORK_DIR/macro.zip" "$WORK_DIR/extract" 2>/dev/null || /usr/bin/unzip -q "$WORK_DIR/macro.zip" -d "$WORK_DIR/extract" || fail "Could not unzip the Fuzzy Macro download."
 
 # The zip holds one folder (Fuzzy-Macro-<version>).
 NEW_DIR=$(find "$WORK_DIR/extract" -mindepth 1 -maxdepth 1 -type d | head -n1)
